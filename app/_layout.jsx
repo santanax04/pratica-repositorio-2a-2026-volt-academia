@@ -53,6 +53,7 @@ export default function RootLayout() {
           <Tabs.Screen name="unidades" options={oculta} />
           <Tabs.Screen name="personais" options={oculta} />
           <Tabs.Screen name="personal/[id]" options={oculta} />
+          <Tabs.Screen name="conta" options={oculta} />
         </Tabs>
       </View>
     </View>
