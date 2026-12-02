@@ -1,12 +1,13 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { Barra, Botao, Campo, Chip, IconeTile, Tela } from '@/components/fit';
+import { Barra, Botao, Campo, Chip, IconeTile, Selo, Tela } from '@/components/fit';
 import { FundoTreino } from '@/components/fit/FundoTreino';
 import { MARCA } from '@/constants/marca';
 import { cores, raio } from '@/constants/tema';
 import { NIVEIS, OBJETIVOS } from '@/data/academia';
+import { entrarDemo, useContaDemo } from '@/services/contaDemo';
 import { hojeISO } from '@/services/frequencia';
 import { adicionarMedida } from '@/services/medidas';
 import { salvarPerfil, usePerfil } from '@/services/perfil';
@@ -14,14 +15,28 @@ import { salvarPerfil, usePerfil } from '@/services/perfil';
 const numero = (v) => Number(String(v).replace(',', '.'));
 // Aceita 170 (cm) ou 1,70 (m) e guarda sempre em cm.
 const alturaEmCm = (v) => { const n = numero(v); return Math.round(n > 0 && n < 3 ? n * 100 : n); };
-const TITULOS = ['Sobre você', 'Seu corpo', 'Seus objetivos'];
+const TITULOS = { conta: 'Sua conta', sobre: 'Sobre você', corpo: 'Seu corpo', objetivos: 'Seus objetivos' };
+const EMAIL_OK = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export default function Cadastro() {
   const router = useRouter();
   const { valor: perfil, carregado } = usePerfil();
   const edicao = !!perfil;
+  const conta = useContaDemo();
+  // Quem está se cadastrando começa pela conta; quem só edita o cadastro pula essa etapa.
+  // A decisão é fixada quando o perfil termina de carregar, para a lista não mudar ao salvar.
+  const iniciouNovo = useRef(null);
+  if (carregado && iniciouNovo.current === null) iniciouNovo.current = !perfil;
+  const cadastroNovo = iniciouNovo.current ?? !perfil;
+  const etapas = cadastroNovo ? ['conta', 'sobre', 'corpo', 'objetivos'] : ['sobre', 'corpo', 'objetivos'];
 
   const [passo, setPasso] = useState(0);
+  const etapa = etapas[passo];
+  const ultimo = passo === etapas.length - 1;
+  const [modoConta, setModoConta] = useState('criar');
+  const [email, setEmail] = useState('');
+  const [senha, setSenha] = useState('');
+  const [senha2, setSenha2] = useState('');
   const [nome, setNome] = useState('');
   const [idade, setIdade] = useState('');
   const [sexo, setSexo] = useState('');
@@ -50,26 +65,33 @@ export default function Cadastro() {
 
   function validar(p) {
     const novo = {};
-    if (p === 0) {
+    if (p === 'conta' && !conta.email) {
+      if (!EMAIL_OK.test(email.trim())) novo.email = 'Informe um e-mail válido (ex.: nome@email.com).';
+      if (senha.length < 6) novo.senha = 'A senha precisa ter pelo menos 6 caracteres.';
+      if (modoConta === 'criar' && senha2 !== senha) novo.senha2 = 'As senhas não são iguais.';
+    }
+    if (p === 'sobre') {
       if (nome.trim().length < 2) novo.nome = 'Digite seu nome.';
       const i = numero(idade);
       if (!Number.isInteger(i) || i < 12 || i > 100) novo.idade = 'Informe uma idade entre 12 e 100.';
       if (!sexo) novo.sexo = 'Escolha uma opção.';
     }
-    if (p === 1) {
+    if (p === 'corpo') {
       const pe = numero(peso);
       if (!(pe > 0)) novo.peso = 'Informe seu peso em kg (ex.: 68,5).';
       const a = numero(altura);
       if (!(a > 0)) novo.altura = 'Informe sua altura (ex.: 170 ou 1,70).';
     }
-    if (p === 2 && !objetivo) novo.objetivo = 'Escolha seu objetivo.';
+    if (p === 'objetivos' && !objetivo) novo.objetivo = 'Escolha seu objetivo.';
     setErros(novo);
     return Object.keys(novo).length === 0;
   }
 
   async function avancar() {
-    if (!validar(passo)) return;
-    if (passo < 2) {
+    if (!validar(etapa)) return;
+    if (etapa === 'conta' && !conta.email) entrarDemo(email.trim().toLowerCase());
+    if (!ultimo) {
+      setErros({});
       setPasso(passo + 1);
       return;
     }
@@ -113,20 +135,53 @@ export default function Cadastro() {
       <View style={{ height: 22 }} />
 
       <Text style={s.titulo}>
-        {edicao ? 'Editar cadastro' : passo === 0 ? 'Vamos começar!' : TITULOS[passo]}
+        {edicao ? 'Editar cadastro' : etapa === 'conta' ? 'Vamos começar!' : TITULOS[etapa]}
       </Text>
       <Text style={s.sub}>
-        {passo === 0 && 'Conte um pouco sobre você para montarmos seu plano de treino.'}
-        {passo === 1 && 'Esses dados ajudam a acompanhar sua evolução.'}
-        {passo === 2 && 'Com isso, indicamos os treinos ideais para você.'}
+        {etapa === 'conta' && 'Crie sua conta para não perder seus dados se trocar de aparelho. Se preferir, continue sem conta.'}
+        {etapa === 'sobre' && 'Conte um pouco sobre você para montarmos seu plano de treino.'}
+        {etapa === 'corpo' && 'Esses dados ajudam a acompanhar sua evolução.'}
+        {etapa === 'objetivos' && 'Com isso, indicamos os treinos ideais para você.'}
       </Text>
 
       <View style={s.progresso}>
-        <Barra valor={passo + 1} total={3} altura={6} />
-        <Text style={s.passoTxt}>Passo {passo + 1} de 3 · {TITULOS[passo]}</Text>
+        <Barra valor={passo + 1} total={etapas.length} altura={6} />
+        <Text style={s.passoTxt}>Passo {passo + 1} de {etapas.length} · {TITULOS[etapa]}</Text>
       </View>
 
-      {passo === 0 && (
+      {etapa === 'conta' && (
+        <View>
+          <View style={{ alignSelf: 'flex-start', marginBottom: 12 }}>
+            <Selo texto="Demonstração: nada é enviado" />
+          </View>
+          {conta.email ? (
+            <View style={s.conectada}>
+              <MaterialCommunityIcons name="cloud-check-outline" size={24} color={cores.lima} />
+              <View style={{ flex: 1 }}>
+                <Text style={s.objNome}>Conta conectada</Text>
+                <Text style={s.objResumo}>{conta.email}</Text>
+              </View>
+            </View>
+          ) : (
+            <>
+              <View style={[s.linhaChips, { marginBottom: 16 }]}>
+                <Chip texto="Criar conta" ativo={modoConta === 'criar'} onPress={() => { setModoConta('criar'); setErros({}); }} />
+                <Chip texto="Já tenho conta" ativo={modoConta === 'entrar'} onPress={() => { setModoConta('entrar'); setErros({}); }} />
+              </View>
+              <Campo rotulo="E-mail" valor={email} onChange={setEmail} placeholder="nome@email.com" teclado="email-address" erro={erros.email} autoCapitalize="none" autoCorrect={false} />
+              <Campo rotulo="Senha" valor={senha} onChange={setSenha} placeholder="Mínimo de 6 caracteres" erro={erros.senha} secureTextEntry autoCapitalize="none" />
+              {modoConta === 'criar' && (
+                <Campo rotulo="Repetir a senha" valor={senha2} onChange={setSenha2} placeholder="Digite a senha de novo" erro={erros.senha2} secureTextEntry autoCapitalize="none" />
+              )}
+              <Pressable onPress={() => { setErros({}); setPasso(passo + 1); }} accessibilityRole="button" style={s.semConta}>
+                <Text style={s.semContaTxt}>Continuar sem conta</Text>
+              </Pressable>
+            </>
+          )}
+        </View>
+      )}
+
+      {etapa === 'sobre' && (
         <View>
           <Campo rotulo="Nome" valor={nome} onChange={setNome} placeholder="Como podemos te chamar?" erro={erros.nome} maxLength={40} />
           <Campo rotulo="Idade" valor={idade} onChange={setIdade} placeholder="Ex.: 17" teclado="numeric" sufixo="anos" erro={erros.idade} maxLength={3} />
@@ -140,14 +195,14 @@ export default function Cadastro() {
         </View>
       )}
 
-      {passo === 1 && (
+      {etapa === 'corpo' && (
         <View>
           <Campo rotulo="Peso" valor={peso} onChange={setPeso} placeholder="Ex.: 68,5" teclado="decimal-pad" sufixo="kg" erro={erros.peso} maxLength={7} />
           <Campo rotulo="Altura" valor={altura} onChange={setAltura} placeholder="Ex.: 170 ou 1,70" teclado="decimal-pad" sufixo="cm" erro={erros.altura} maxLength={5} />
         </View>
       )}
 
-      {passo === 2 && (
+      {etapa === 'objetivos' && (
         <View>
           <Text style={s.rotulo}>Qual é o seu objetivo?</Text>
           {OBJETIVOS.map((o) => {
@@ -186,8 +241,8 @@ export default function Cadastro() {
           <Botao texto="Voltar" variante="secundario" onPress={voltar} style={{ flex: 1 }} />
         )}
         <Botao
-          texto={passo < 2 ? 'Continuar' : edicao ? 'Salvar alterações' : 'Começar a treinar'}
-          icone={passo < 2 ? 'arrow-forward' : 'checkmark'}
+          texto={!ultimo ? 'Continuar' : edicao ? 'Salvar alterações' : 'Começar a treinar'}
+          icone={!ultimo ? 'arrow-forward' : 'checkmark'}
           onPress={avancar}
           style={{ flex: 2 }}
         />
@@ -214,5 +269,11 @@ const s = StyleSheet.create({
   objetivoAtivo: { borderColor: cores.lima, backgroundColor: 'rgba(198,255,61,0.06)' },
   objNome: { color: cores.texto, fontSize: 15, fontWeight: '800' },
   objResumo: { color: cores.texto2, fontSize: 12, marginTop: 2 },
+  conectada: {
+    flexDirection: 'row', alignItems: 'center', gap: 14, padding: 14,
+    backgroundColor: 'rgba(198,255,61,0.06)', borderRadius: raio.g, borderWidth: 1, borderColor: cores.lima,
+  },
+  semConta: { alignSelf: 'center', paddingVertical: 10, paddingHorizontal: 12 },
+  semContaTxt: { color: cores.texto2, fontSize: 14, fontWeight: '700', textDecorationLine: 'underline' },
   acoes: { flexDirection: 'row', gap: 12, marginTop: 28 },
 });
