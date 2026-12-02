@@ -114,6 +114,14 @@ export default function Perfil() {
         </View>
         <MaterialCommunityIcons name="chevron-right" size={22} color={cores.texto3} />
       </Cartao>
+      <Cartao onPress={() => router.push('/conta')} style={[s.linha, { marginTop: 10 }]}>
+        <MaterialCommunityIcons name="cloud-outline" size={24} color={cores.lima} />
+        <View style={{ flex: 1 }}>
+          <Text style={s.linhaTitulo}>Conta e backup</Text>
+          <Text style={s.linhaSub}>Demonstração: nuvem ou código de backup</Text>
+        </View>
+        <MaterialCommunityIcons name="chevron-right" size={22} color={cores.texto3} />
+      </Cartao>
 
       <Botao texto="Editar cadastro" icone="create-outline" onPress={() => router.push('/cadastro')} style={{ marginTop: 22 }} />
       {confirmar ? (

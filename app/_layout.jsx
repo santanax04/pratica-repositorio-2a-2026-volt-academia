@@ -38,6 +38,7 @@ export default function RootLayout() {
           <Tabs.Screen name="treinos" options={{ title: 'Treinos', tabBarIcon: icone('dumbbell') }} />
           <Tabs.Screen name="exercicios" options={{ title: 'Exercícios', tabBarIcon: icone('weight-lifter') }} />
           <Tabs.Screen name="evolucao" options={{ title: 'Evolução', tabBarIcon: icone('chart-line') }} />
+          <Tabs.Screen name="educacao-fisica" options={{ title: 'Ed. Física', tabBarIcon: icone('school-outline') }} />
           <Tabs.Screen name="perfil" options={{ title: 'Perfil', tabBarIcon: icone('account') }} />
 
           <Tabs.Screen name="intro" options={{ ...oculta, tabBarStyle: { display: 'none' } }} />
@@ -52,6 +53,7 @@ export default function RootLayout() {
           <Tabs.Screen name="unidades" options={oculta} />
           <Tabs.Screen name="personais" options={oculta} />
           <Tabs.Screen name="personal/[id]" options={oculta} />
+          <Tabs.Screen name="conta" options={oculta} />
         </Tabs>
       </View>
     </View>
