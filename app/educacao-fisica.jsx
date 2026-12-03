@@ -37,6 +37,70 @@ const PRINCIPIOS = [
   { t: 'Descanso e recuperação', d: 'O músculo se fortalece no descanso, não durante o treino. Por isso cada exercício tem um tempo de descanso entre as séries.' },
 ];
 
+const BENEFICIOS = [
+  { icone: 'heart-pulse', t: 'Coração e circulação', d: 'O coração fica mais eficiente e ajuda a controlar a pressão arterial.' },
+  { icone: 'bone', t: 'Ossos e músculos', d: 'O treino de força e de impacto fortalece ossos e músculos e ajuda a prevenir a perda de massa com o passar dos anos.' },
+  { icone: 'brain', t: 'Mente', d: 'Ajuda a reduzir estresse e ansiedade, melhora o sono e a concentração.' },
+  { icone: 'shield-check-outline', t: 'Prevenção', d: 'Diminui o risco de doenças como diabetes tipo 2 e hipertensão.' },
+  { icone: 'account-group-outline', t: 'Convivência', d: 'Esportes e treinos em grupo ajudam na socialização e na disciplina.' },
+];
+
+const INTENSIDADES = [
+  { t: 'Leve', d: 'Dá para conversar e até cantar. Exemplo: caminhada tranquila.' },
+  { t: 'Moderada', d: 'Dá para conversar, mas com um pouco de esforço. Exemplos: caminhada rápida, pedalar.' },
+  { t: 'Vigorosa', d: 'Só dá para falar poucas palavras seguidas. Exemplos: corrida, treino intenso.' },
+];
+
+const FAIXAS_IMC = [
+  ['Abaixo de 18,5', 'Abaixo do peso'],
+  ['18,5 a 24,9', 'Faixa normal'],
+  ['25 a 29,9', 'Sobrepeso'],
+  ['30 ou mais', 'Obesidade'],
+];
+
+const MUSCULO = [
+  { t: 'Concêntrica', d: 'O músculo encurta ao fazer força. Exemplo: subir o peso na rosca.' },
+  { t: 'Excêntrica', d: 'O músculo alonga enquanto controla o peso. Exemplo: descer o peso na rosca.' },
+  { t: 'Isométrica', d: 'O músculo faz força sem mudar de tamanho. Exemplo: prancha.' },
+  { t: 'Hipertrofia', d: 'Aumento do tamanho do músculo, resultado do treino de força, da alimentação e do descanso.' },
+];
+
+const MITOS = [
+  { id: 'suor', t: 'Suar muito é queimar mais gordura.', verdade: false,
+    d: 'O suor serve para resfriar o corpo. Ele não mede quanta gordura você queimou.' },
+  { id: 'abdominal', t: 'Dá para perder gordura só da barriga fazendo abdominal.', verdade: false,
+    d: 'O corpo não escolhe de onde tira a gordura. O abdominal fortalece o músculo, mas não elimina a gordura só daquela região.' },
+  { id: 'dor', t: 'Dor no dia seguinte significa treino bom.', verdade: false,
+    d: 'A dor tardia pode acontecer, mas a ausência dela não quer dizer que o treino foi fraco.' },
+  { id: 'adolescente', t: 'Musculação é perigosa para adolescentes.', verdade: false,
+    d: 'Com orientação e técnica correta, o fortalecimento muscular é recomendado, inclusive pela OMS.' },
+  { id: 'agua', t: 'Beber água durante o treino faz mal.', verdade: false,
+    d: 'Manter-se hidratado durante o treino é importante.' },
+  { id: 'descanso', t: 'Descansar também faz parte do treino.', verdade: true,
+    d: 'É no descanso que o corpo se recupera e evolui.' },
+];
+
+const NO_BRASIL = [
+  { icone: 'school-outline', t: 'Matéria obrigatória', d: 'A Educação Física é componente curricular obrigatório da educação básica, segundo a LDB (Lei 9.394/1996).' },
+  { icone: 'card-account-details-outline', t: 'Profissão regulamentada', d: 'A Lei 9.696/1998 regulamentou a profissão e criou o sistema CONFEF/CREF. Por isso se recomenda procurar um profissional registrado no CREF.' },
+  { icone: 'torch', t: 'Jogos Olímpicos', d: 'Os Jogos da Antiguidade datam de 776 a.C., em Olímpia, na Grécia. Os modernos começaram em 1896, em Atenas, por iniciativa de Pierre de Coubertin.' },
+];
+
+const RESPEITO = [
+  { icone: 'handshake-outline', t: 'Fair play', d: 'Jogar limpo, respeitando regras, adversários e árbitros.' },
+  { icone: 'wheelchair-accessibility', t: 'Inclusão', d: 'O esporte adaptado e os Jogos Paralímpicos mostram que o movimento é para todos os corpos.' },
+  { icone: 'account-heart-outline', t: 'Sem preconceito', d: 'Na Educação Física todos devem poder participar, sem distinção de corpo, gênero ou habilidade.' },
+];
+
+const GLOSSARIO = [
+  ['Série', 'Conjunto de repetições seguidas, sem parar.'],
+  ['Repetição', 'Uma execução completa do movimento.'],
+  ['Carga', 'O peso usado no exercício.'],
+  ['Aeróbico', 'Esforço longo, em intensidade que o corpo sustenta usando oxigênio (corrida leve, bicicleta).'],
+  ['Anaeróbico', 'Esforço curto e intenso (sprint, levantamento pesado).'],
+  ['Sedentarismo', 'Estilo de vida com pouca atividade física.'],
+];
+
 const CUIDADOS = [
   'Aqueça de 5 a 10 minutos antes de começar, com movimentos leves.',
   'Aprenda a técnica com carga baixa antes de aumentar o peso.',
@@ -50,6 +114,7 @@ const FONTES = [
   'BNCC (Base Nacional Comum Curricular), componente Educação Física, MEC.',
   'Diretrizes da OMS sobre atividade física e comportamento sedentário, 2020.',
   'Guia de Atividade Física para a População Brasileira, Ministério da Saúde, 2021.',
+  'Lei nº 9.394/1996 (LDB) e Lei nº 9.696/1998 (regulamentação da profissão de Educação Física).',
 ];
 
 function Capacidade({ item, aberta, onPress }) {
@@ -67,6 +132,35 @@ function Capacidade({ item, aberta, onPress }) {
             <Text style={s.noAppRotulo}>No app</Text>
             <Text style={[s.corpo, { color: cores.texto, flex: 1 }]}>{item.app}</Text>
           </View>
+        </View>
+      )}
+    </Cartao>
+  );
+}
+
+function LinhaIcone({ icone, t, d, primeira }) {
+  return (
+    <View style={[s.linhaIcone, !primeira && s.divisor]}>
+      <MaterialCommunityIcons name={icone} size={24} color={cores.lima} style={{ marginTop: 1 }} />
+      <View style={{ flex: 1 }}>
+        <Text style={s.titulo}>{t}</Text>
+        <Text style={[s.corpo, { marginTop: 4 }]}>{d}</Text>
+      </View>
+    </View>
+  );
+}
+
+function Mito({ item, aberto, onPress }) {
+  return (
+    <Cartao onPress={onPress} style={{ marginBottom: 10 }}>
+      <View style={s.linha}>
+        <Text style={[s.titulo, { flex: 1, fontSize: 15 }]}>{item.t}</Text>
+        <MaterialCommunityIcons name={aberto ? 'chevron-up' : 'chevron-down'} size={22} color={cores.texto3} />
+      </View>
+      {aberto && (
+        <View style={{ marginTop: 12 }}>
+          <Selo texto={item.verdade ? 'Verdade' : 'Mito'} destaque={item.verdade} />
+          <Text style={[s.corpo, { marginTop: 10 }]}>{item.d}</Text>
         </View>
       )}
     </Cartao>
@@ -101,6 +195,7 @@ function CartaoVideo({ video }) {
 export default function EducacaoFisica() {
   const router = useRouter();
   const [aberta, setAberta] = useState('forca');
+  const [mitoAberto, setMitoAberto] = useState(null);
 
   return (
     <Tela titulo="Educação Física" subtitulo="A matéria escolar por trás do seu treino" exigirCadastro={false}>
@@ -137,6 +232,13 @@ export default function EducacaoFisica() {
         <Capacidade key={c.id} item={c} aberta={aberta === c.id} onPress={() => setAberta(aberta === c.id ? null : c.id)} />
       ))}
 
+      <Secao titulo="Benefícios da atividade física" />
+      <Cartao>
+        {BENEFICIOS.map((b, i) => (
+          <LinhaIcone key={b.t} icone={b.icone} t={b.t} d={b.d} primeira={i === 0} />
+        ))}
+      </Cartao>
+
       <Secao titulo="Princípios do treinamento" />
       <Cartao>
         {PRINCIPIOS.map((p, i) => (
@@ -146,6 +248,29 @@ export default function EducacaoFisica() {
           </View>
         ))}
       </Cartao>
+
+      <Secao titulo="Como o músculo trabalha" />
+      <Cartao>
+        {MUSCULO.map((m, i) => (
+          <View key={m.t} style={[s.principio, i > 0 && s.divisor]}>
+            <Text style={s.titulo}>{m.t}</Text>
+            <Text style={[s.corpo, { marginTop: 4 }]}>{m.d}</Text>
+          </View>
+        ))}
+      </Cartao>
+
+      <Secao titulo="Intensidade do exercício" />
+      <Cartao>
+        {INTENSIDADES.map((n, i) => (
+          <View key={n.t} style={[s.principio, i > 0 && s.divisor]}>
+            <Text style={s.titulo}>{n.t}</Text>
+            <Text style={[s.corpo, { marginTop: 4 }]}>{n.d}</Text>
+          </View>
+        ))}
+      </Cartao>
+      <Text style={s.nota}>
+        Esse é o "teste da fala", um jeito simples de medir o esforço sem aparelho. Uma estimativa da frequência cardíaca máxima é 220 menos a idade; é uma conta aproximada, e cada pessoa pode variar.
+      </Text>
 
       <Secao titulo="Quanto se movimentar (OMS)" />
       <Cartao style={{ marginBottom: 10 }}>
@@ -162,12 +287,62 @@ export default function EducacaoFisica() {
       </Cartao>
       <Text style={[s.nota]}>Qualquer movimento conta: caminhar, pedalar, dançar e brincar também entram na soma.</Text>
 
+      <Secao titulo="IMC (Índice de Massa Corporal)" />
+      <Cartao>
+        <Text style={s.corpo}>Cálculo: peso (kg) dividido pela altura (m) ao quadrado.</Text>
+        <View style={{ marginTop: 12 }}>
+          {FAIXAS_IMC.map(([faixa, nome], i) => (
+            <View key={faixa} style={[s.faixa, i > 0 && s.divisor]}>
+              <Text style={[s.titulo, { fontSize: 14 }]}>{faixa}</Text>
+              <Text style={s.corpo}>{nome}</Text>
+            </View>
+          ))}
+        </View>
+        <Text style={[s.nota, { marginTop: 12 }]}>
+          Faixas para adultos, segundo a OMS. Para adolescentes, a avaliação usa tabelas por idade e deve ser feita por um profissional.
+        </Text>
+      </Cartao>
+      <Text style={s.nota}>
+        Limitação: o IMC não separa músculo de gordura. Uma pessoa musculosa pode ter IMC alto sem excesso de gordura. Por isso ele é só uma referência inicial.
+      </Text>
+
+      <Secao titulo="Mitos e verdades" />
+      {MITOS.map((m) => (
+        <Mito key={m.id} item={m} aberto={mitoAberto === m.id} onPress={() => setMitoAberto(mitoAberto === m.id ? null : m.id)} />
+      ))}
+
       <Secao titulo="Cuidados antes de treinar" />
       <Cartao>
         {CUIDADOS.map((c, i) => (
           <View key={c} style={[s.cuidado, i > 0 && { marginTop: 12 }]}>
             <MaterialCommunityIcons name="check-circle-outline" size={20} color={cores.lima} style={{ marginTop: 1 }} />
             <Text style={[s.corpo, { flex: 1, color: cores.texto }]}>{c}</Text>
+          </View>
+        ))}
+      </Cartao>
+
+      <Secao titulo="Educação Física no Brasil" />
+      <Cartao>
+        {NO_BRASIL.map((b, i) => (
+          <LinhaIcone key={b.t} icone={b.icone} t={b.t} d={b.d} primeira={i === 0} />
+        ))}
+      </Cartao>
+
+      <Secao titulo="Esporte, respeito e inclusão" />
+      <Cartao>
+        {RESPEITO.map((b, i) => (
+          <LinhaIcone key={b.t} icone={b.icone} t={b.t} d={b.d} primeira={i === 0} />
+        ))}
+      </Cartao>
+
+      <Secao titulo="Glossário rápido" />
+      <Cartao>
+        {GLOSSARIO.map(([termo, def], i) => (
+          <View key={termo} style={[s.principio, i > 0 && s.divisor]}>
+            <Text style={s.corpo}>
+              <Text style={{ color: cores.texto, fontWeight: '800' }}>{termo}: </Text>
+              {def}
+            </Text>
           </View>
         ))}
       </Cartao>
@@ -197,6 +372,8 @@ const s = StyleSheet.create({
   noApp: { flexDirection: 'row', gap: 10, marginTop: 12, padding: 12, borderRadius: 12, backgroundColor: cores.limaFundo },
   noAppRotulo: { color: cores.lima, fontSize: 13, fontWeight: '800' },
   principio: { paddingVertical: 4 },
+  linhaIcone: { flexDirection: 'row', gap: 14, paddingVertical: 4 },
+  faixa: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 2 },
   divisor: { marginTop: 12, paddingTop: 14, borderTopWidth: 1, borderTopColor: cores.borda },
   nota: { color: cores.texto3, fontSize: 13, lineHeight: 19, marginTop: 10 },
   cuidado: { flexDirection: 'row', gap: 10 },
