@@ -157,7 +157,7 @@ export function Vazio({ icone = 'dumbbell', titulo, texto, children }) {
   );
 }
 
-export function Campo({ rotulo, valor, onChange, placeholder, teclado, sufixo, erro, maxLength }) {
+export function Campo({ rotulo, valor, onChange, placeholder, teclado, sufixo, erro, maxLength, ...resto }) {
   const [foco, setFoco] = useState(false);
   return (
     <View style={{ marginBottom: 18 }}>
@@ -174,6 +174,7 @@ export function Campo({ rotulo, valor, onChange, placeholder, teclado, sufixo, e
           keyboardType={teclado}
           maxLength={maxLength}
           style={[e.campoInput, Platform.OS === 'web' && { outlineStyle: 'none' }]}
+          {...resto}
         />
         {!!sufixo && (
           <View style={e.campoPilula}>

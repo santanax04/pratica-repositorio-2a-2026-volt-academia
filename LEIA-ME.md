@@ -50,3 +50,28 @@ coloque-a em `assets/` e edite `FOTO_FUNDO` em `constants/marca.js`.
 Cada um dos 30 exercícios tem um boneco desenhado (início e fim do movimento, com barra, halteres, banco etc.),
 animado na tela de detalhes. Para usar uma **foto real**, coloque a imagem em `assets/exercicios/` e registre em
 `data/fotos-exercicios.js`; a foto passa a aparecer no lugar do desenho. Os desenhos ficam em `data/figuras.js`.
+
+## Publicar no Microsoft Azure (Static Web Apps)
+O site já está pronto na pasta `dist/` (o `index.html` fica em `dist/index.html`). Ele é um site estático, então roda no plano gratuito do Azure Static Web Apps.
+
+**Pelo portal (com GitHub)**
+1. Envie o projeto para o GitHub (a pasta `dist/` precisa ir junto).
+2. No portal do Azure, crie um recurso **Static Web Apps** (plano Free).
+3. Em *Deployment details*, escolha **GitHub** e selecione o repositório e a branch `main`.
+4. Em *Build Details*, escolha **Custom** e preencha: *App location* `/dist`, *Api location* vazio, *Output location* vazio.
+5. Crie o recurso. O Azure adiciona um arquivo em `.github/workflows` e publica a cada push na `main`. Faça `git pull` depois.
+
+**Pela linha de comando (sem GitHub)**
+```
+npx @azure/static-web-apps-cli deploy ./dist --deployment-token SEU_TOKEN --env production
+```
+O token fica em *Static Web Apps > Gerenciar token de implantação*.
+
+**Depois de mudar o código**, gere o site de novo e envie:
+```
+npm run build:web
+git add -A
+git commit -m "atualiza site"
+git push
+```
+O arquivo `public/staticwebapp.config.json` faz as rotas internas (como `/treinos`) abrirem direto, sem erro 404.

@@ -3,6 +3,9 @@ import { useSyncExternalStore } from 'react';
 
 // Pequena "loja" de dados: guarda o estado em memória, salva no AsyncStorage
 // (localStorage no navegador) e avisa as telas quando algo muda.
+// Registro das lojas por chave, usado pelo backup para ler e restaurar os dados.
+export const lojas = new Map();
+
 export function criarArmazenamento(chave, inicial) {
   let estado = { valor: inicial, carregado: false };
   const ouvintes = new Set();
@@ -42,6 +45,8 @@ export function criarArmazenamento(chave, inicial) {
     const atual = useSyncExternalStore(assinar, obter, obter);
     return { valor: atual.valor, carregado: atual.carregado };
   }
+
+  lojas.set(chave, { obter, definir });
 
   return { usar, definir };
 }

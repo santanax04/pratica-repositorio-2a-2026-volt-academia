@@ -26,6 +26,7 @@
     "web": {
       "favicon": "./assets/favicon.png",
       "bundler": "metro",
+      "output": "single",
       "name": "VOLT Academia",
       "shortName": "VOLT",
       "backgroundColor": "#0B0B0C",
